@@ -1,0 +1,115 @@
+@import "tailwindcss";
+
+/* 1. EL PUENTE: Tailwind v4 lee las variables de CSS */
+@theme {
+  --color-main: var(--text-main);
+  --color-muted: var(--text-muted);
+  --color-bgMain: var(--bg-main);
+  --color-bgAlt: var(--bg-alt);
+  --color-primary: var(--color-primary);
+  --color-primaryHover: var(--color-primary-hover);
+  --color-accent: var(--color-accent);
+  --color-premium: var(--color-premium);
+
+  --font-sans: "Inter", sans-serif;
+  --font-caveat: "Caveat", cursive;
+}
+
+/* 2. VALORES POR DEFECTO (MODO CLARO) */
+:root {
+    --bg-main: #ffffff;
+    --bg-alt: #F8F9FA;
+    --text-main: #111827;
+    --text-muted: #6B7280;
+    --color-primary: #2563EB;
+    --color-primary-hover: #1D4ED8;
+    --color-accent: #00C4A7;
+    --color-premium: #FBBF24;
+}
+
+/* 3. SOBREESCRITURA (MODO OSCURO) 
+   Asegúrate de que el selector coincida con lo que pone tu Hook 
+*/
+.dark {
+    --bg-main: #0f172a;    /* Un azul noche muy oscuro */
+    --bg-alt: #1e293b;     /* Un gris azulado para secciones */
+    --text-main: #f8fafc;  /* Casi blanco */
+    --text-muted: #94a3b8; /* Gris azulado claro */
+    --color-primary: #3b82f6; /* Azul más brillante para que resalte */
+}
+
+/* 4. APLICACIÓN GLOBAL */
+body {
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Fix para el carrusel en modo oscuro si el gris de fondo no cambia solo */
+.dark .catalog-section {
+    background-color: #020617 !important;
+}
+
+.logo-filter {
+    filter: brightness(0) saturate(100%) invert(32%) sepia(86%) saturate(3369%) hue-rotate(213deg) brightness(99%) contrast(96%);
+}
+
+.hide-scrollbar {
+    scrollbar-width: none;
+}
+.hide-scrollbar::-webkit-scrollbar {
+    display: none;
+}
+
+.toggle-switch { 
+    position: relative; 
+    width: 50px; 
+    height: 25px; 
+    --light-switch: #d8dbe0; 
+    --dark-switch: #28292c; 
+}
+
+.switch-label { 
+    position: absolute; 
+    width: 100%; 
+    height: 25px; 
+    background-color: var(--light-switch); 
+    border-radius: 25px; 
+    cursor: pointer; 
+    border: 2px solid var(--light-switch); 
+    transition: all 0.3s ease;
+}
+
+.checkbox { position: absolute; display: none; }
+
+.slider { 
+    position: absolute; 
+    width: 100%; 
+    height: 100%; 
+    border-radius: 25px; 
+    transition: 0.3s; 
+}
+
+.checkbox:checked ~ .slider { 
+    background-color: var(--dark-switch); 
+}
+.slider::before { 
+    content: ""; 
+    position: absolute; 
+    top: 2px; 
+    left: 2px; 
+    width: 17px; 
+    height: 17px; 
+    border-radius: 50%; 
+    background-color: #6f6f6f; 
+    transition: 0.3s all ease;
+}
+.checkbox:checked ~ .slider::before { 
+    transform: translateX(25px); 
+    background-color: var(--dark-switch); 
+    box-shadow: inset 6px -2px 0px 0px var(--light-switch); 
+}
+
+.checkbox:checked + .switch-label {
+    border-color: var(--dark-switch);
+}
